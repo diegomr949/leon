@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/theme.css">
 <script defer src="js/config.js"></script><script defer src="js/animations.js"></script><script defer src="js/app.js"></script><script defer src="js/extras.js"></script>
+<button id="musica" aria-label="Música" onclick="const a=document.getElementById('bso');a.paused?a.play():a.pause();this.textContent=a.paused?'🔇':'🔊'" style="position:fixed;left:14px;bottom:14px;z-index:9;width:46px;height:46px;border-radius:50%;border:0;background:#a8300f;color:#fff;font-size:1.3rem;cursor:pointer">🔇</button><audio id="bso" src="assets/audio/cancion.mp3" loop preload="none"></audio>
 </head><body>
 <main>
 
