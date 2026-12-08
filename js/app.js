@@ -17,10 +17,6 @@
   const maps = document.getElementById("mapsLink");
   maps.href = cfg.mapsUrl;
 
-  const waText = encodeURIComponent(cfg.whatsappMessage);
-  document.getElementById("wa1").href = `https://wa.me/${cfg.whatsapp[0]}?text=${waText}`;
-  document.getElementById("wa2").href = `https://wa.me/${cfg.whatsapp[1]}?text=${waText}`;
-
   const photo = document.getElementById("leonPhoto");
   const placeholder = document.getElementById("photoPlaceholder");
   photo.addEventListener("load", () => {
@@ -33,15 +29,7 @@
   });
   // La imagen no existe en el ZIP: se mantiene el placeholder hasta agregar la foto real.
 
-  const toggle = document.getElementById("formToggle");
   const form = document.getElementById("rsvpForm");
-  toggle.addEventListener("click", () => {
-    const opening = form.hidden;
-    form.hidden = !opening;
-    toggle.setAttribute("aria-expanded", String(opening));
-    toggle.querySelector("span").textContent = opening ? "−" : "＋";
-    if (opening) form.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
 
   const status = document.getElementById("formStatus");
   const submit = form.querySelector(".submit-button");

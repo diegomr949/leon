@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script defer src="js/config.js"></script><script defer src="js/animations.js"></script><script defer src="js/app.js"></script>
+<script defer src="js/config.js"></script><script defer src="js/animations.js"></script><script defer src="js/music.js"></script><script defer src="js/app.js"></script>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="acacia" viewBox="0 0 300 160"><path d="M143 160C146 122 140 96 118 70l9-5c13 18 21 26 26 36 6-15 18-27 36-39l6 6c-18 14-30 28-33 56l4 36z"/><ellipse cx="88" cy="58" rx="82" ry="14"/><ellipse cx="208" cy="50" rx="84" ry="13"/><ellipse cx="150" cy="38" rx="70" ry="11"/></symbol>
@@ -57,7 +57,7 @@
  <h2 class="gold" data-anim="up">VAMOS A CELEBRAR<br>JUNTOS ESTE DÍA</h2>
  <div class="mane" data-anim="iris">
    <i class="m1"></i><i class="m2"></i><i class="m3"></i>
-   <div class="face"><div class="photo-placeholder" id="photoPlaceholder"><span>Foto de León</span></div><img id="leonPhoto" src="assets/images/leon-foto.webp" alt="Fotografía de León" hidden></div>
+   <div class="face"><div class="photo-placeholder" id="photoPlaceholder"><span>Foto de León</span></div><img id="leonPhoto" src="assets/images/leon-foto.jpeg" alt="Fotografía de León" hidden></div>
    <s class="sp sp1"></s><s class="sp sp2"></s><s class="sp sp3"></s><s class="sp sp4"></s>
  </div>
  <p class="soft" data-anim="up">Un añito de sonrisas, descubrimientos y muchísimo amor.</p>
@@ -75,17 +75,12 @@
  <p class="soft" data-anim="up">¡La sabana nos espera para vivir una aventura inolvidable!</p>
 </section>
 
-<!-- ESCENA 6: la aventura continúa (planos con cámara) -->
-<section class="reel film" id="aventura" data-film>
- <div class="stage">
-  <div class="shot on k1"><div class="fbg" data-bg="presentation"></div><div class="plate" style="aspect-ratio:960/719"><img data-image="presentation" alt="Rafiki presenta a Simba en la Roca del Rey"></div><p class="cap">Un año de sonrisas</p></div>
-  <div class="shot k2"><div class="fbg" data-bg="timonPumba"></div><div class="plate" style="aspect-ratio:1286/860"><img data-image="timonPumba" alt="Timón y Pumba"></div><p class="cap">Abrazos y aventuras</p></div>
-  <div class="shot k3"><div class="fbg" data-bg="sunsetWide"></div><div class="plate" style="aspect-ratio:16/9"><img data-image="sunsetWide" alt="Atardecer en la sabana"></div><p class="cap">La sabana nos espera</p></div>
-  <div class="shot k4"><div class="fbg" data-bg="familyArt"></div><div class="plate" style="aspect-ratio:1/1"><img data-image="familyArt" alt="Amigos de la selva"></div><p class="cap">¡Vení a celebrar con nosotros!</p></div>
-  <div class="bars" aria-hidden="true"><i></i><i></i></div>
-  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-  <div class="fx fx3"></div>
- </div>
+<!-- ESCENA 6: la aventura continúa (4 pantallas apiladas: cada una se desliza sobre la anterior) -->
+<section class="film" id="aventura">
+  <div class="scr k1"><div class="fbg" data-bg="presentation"></div><div class="plate" style="aspect-ratio:960/719"><img data-image="presentation" alt="Rafiki presenta a Simba en la Roca del Rey"></div><p class="cap"><small>1 / 4</small>Un año de sonrisas</p></div>
+  <div class="scr k2"><div class="fbg" data-bg="timonPumba"></div><div class="plate" style="aspect-ratio:1286/860"><img data-image="timonPumba" alt="Timón y Pumba"></div><p class="cap"><small>2 / 4</small>Abrazos y aventuras</p></div>
+  <div class="scr k3"><div class="fbg" data-bg="sunsetWide"></div><div class="plate" style="aspect-ratio:16/9"><img data-image="sunsetWide" alt="Atardecer en la sabana"></div><p class="cap"><small>3 / 4</small>La sabana nos espera</p></div>
+  <div class="scr k4"><div class="fbg" data-bg="familyArt"></div><div class="plate" style="aspect-ratio:1/1"><img data-image="familyArt" alt="Amigos de la selva"></div><p class="cap"><small>4 / 4</small>¡Vení a celebrar con nosotros!</p></div>
 </section>
 
 <!-- ESCENA 7: pileta -->
@@ -145,5 +140,6 @@
 </section>
 </main>
 <footer>«Hakuna Matata: una forma de vivir sin preocupaciones.» 🦁</footer>
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="Activar música"><span>🎵</span></button>
 <a href="#prologo" class="up" aria-label="Volver al inicio">↑</a>
 </body></html>

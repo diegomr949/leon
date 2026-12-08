@@ -22,8 +22,8 @@
     s.style.cssText = `left:${Math.random() * 100}%;width:${z}px;height:${z}px;animation-duration:${10 + Math.random() * 10}s;animation-delay:${-Math.random() * 14}s;--dx:${(Math.random() - .5) * 90}px`; fx.appendChild(s); } });
 
   const reel = $("#prologo"), s1 = $(".s1"), s2 = $(".s2"), flash = $(".flash"), c1 = $(".c1"), c2 = $(".c2"), dawn = $(".dawn");
-  const film = $("#film, [data-film]"), shots = $$(".shot"), dots = $$(".dots i"), up = $(".up"), bar = $(".prog i");
-  let tick = false, cur = 0;
+  const up = $(".up"), bar = $(".prog i");
+  let tick = false;
   const frame = () => {
     tick = false;
     const r = reel.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
@@ -34,14 +34,15 @@
     c1.style.opacity = a * (1 - b); c1.style.transform = `translate3d(0,${(1 - a) * 24 - b * 18}px,0) scale(${.94 + .06 * a})`;
     c2.style.opacity = c; c2.style.transform = `translate3d(0,${(1 - c) * 26}px,0) scale(${.9 + .1 * c})`;
     dawn.style.opacity = ramp(.9, 1, p);
-    // montaje: un plano por tramo de scroll
-    const fr = film.getBoundingClientRect(), fp = clamp(-fr.top / (fr.height - innerHeight)), i = Math.min(shots.length - 1, Math.floor(fp * shots.length));
-    if (i !== cur) { shots[cur].classList.remove("on"); dots[cur].classList.remove("on"); cur = i; shots[i].classList.add("on"); dots[i].classList.add("on"); }
     // parallax suave de elementos sueltos
     $$("[data-par]").forEach(el => { const q = el.getBoundingClientRect(); el.style.translate = `0 ${((q.top + q.height / 2 - innerHeight / 2) * el.dataset.par).toFixed(1)}px`; });
     bar.style.transform = `scaleX(${(scrollY / (document.documentElement.scrollHeight - innerHeight)).toFixed(4)})`;
     up.classList.toggle("show", scrollY > innerHeight);
   };
+  // Montaje: cada pantalla inicia su plano de cámara al entrar
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io2.unobserve(e.target); } }), { threshold: .35 });
+  $$(".scr").forEach(s => io2.observe(s));
+
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener("resize", frame); frame();
 })();
