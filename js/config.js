@@ -8,6 +8,7 @@ window.EVENT_CONFIG = {
   dateLong: "SÁBADO 16 DE ENERO DE 2027",
   timeText: "13:00 a 19:00 hs",
   venue: "Quincho Vallejos",
+  venueArea: "El Challao, Mendoza",
   mapsUrl: "https://maps.app.goo.gl/p6sQCM96CLpmPBfh7",
   rsvpDeadline: "10 de enero de 2027",
   whatsapp: ["5492622606767", "5492615892555"],

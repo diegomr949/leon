@@ -71,7 +71,7 @@
  <p class="month" data-anim="up"><span data-cfg="month"></span> · <span data-cfg="year"></span></p>
  <svg class="arc" viewBox="0 0 280 120" data-anim="up" role="img" aria-label="Horario de la fiesta"><path d="M20 100A120 90 0 0 1 260 100" fill="none" stroke="#c98a1b" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><circle class="orb" r="9"/><text x="20" y="116">13:00</text><text x="260" y="116" text-anchor="end">19:00</text></svg>
  <p class="time" data-anim="up" data-cfg="timeText"></p>
- <div class="place" data-anim="up"><img data-image="simbaTimon" alt="" loading="lazy"><div><small>DÓNDE</small><b data-cfg="venue"></b></div></div>
+ <div class="place" data-anim="up"><img data-image="simbaTimon" alt="" loading="lazy"><div><small>DÓNDE</small><b data-cfg="venue"></b><em data-cfg="venueArea"></em></div></div>
  <p class="soft" data-anim="up">¡La sabana nos espera para vivir una aventura inolvidable!</p>
 </section>
 
@@ -120,18 +120,14 @@
  <div class="inner">
   <p class="kicker" data-anim="up">TE ESPERAMOS EN</p>
   <h2 class="gold" data-anim="up" data-cfg="venue"></h2>
+  <p class="area" data-anim="up">📍 <span data-cfg="venueArea"></span></p>
   <p class="soft" data-anim="up"><span data-cfg="dateLong"></span><br><span data-cfg="timeLong"></span></p>
   <a class="btn gold" id="mapsLink" target="_blank" rel="noopener noreferrer" data-anim="zoom">CÓMO LLEGAR CON GOOGLE MAPS ↗</a>
   <div class="orn" aria-hidden="true"><i></i>☀<i></i></div>
   <h2 class="gold" data-anim="up">¡CONFIRMÁ TU ASISTENCIA!</h2>
   <p class="soft" data-anim="up">Te esperamos para celebrar el primer añito de León.</p>
   <p class="deadline" data-anim="up">CONFIRMÁ ANTES DEL <span data-cfg="rsvpDeadlineUpper"></span></p>
-  <div class="wa-actions">
-   <a class="btn wa pulse" id="wa1" target="_blank" rel="noopener noreferrer">CONFIRMAR POR WHATSAPP · NÚMERO 1</a>
-   <a class="btn wa" id="wa2" target="_blank" rel="noopener noreferrer">CONFIRMAR POR WHATSAPP · NÚMERO 2</a>
-  </div>
-  <button class="text-toggle" type="button" id="formToggle" aria-expanded="false" aria-controls="rsvpForm">También podés confirmar completando este formulario <span>＋</span></button>
-  <form id="rsvpForm" class="rsvp-form" hidden>
+  <form id="rsvpForm" class="rsvp-form" data-anim="up">
           <label>Nombre y apellido<input name="name" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></label>
           <div class="form-grid">
             <label>Adultos<input name="adults" type="number" min="0" step="1" value="1" required></label>
