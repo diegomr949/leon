@@ -27,20 +27,33 @@
     master.connect(d); d.connect(fb); fb.connect(d); d.connect(ctx.destination); master.connect(ctx.destination);
   };
   const startSynth = () => { if (!master) initSynth(); mode = "synth"; ctx.resume(); next = ctx.currentTime + .05; clearInterval(timer); timer = setInterval(sched, 120); sched(); };
-  const ui = on => { playing = on; btn.classList.add("started"); btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Pausar música" : "Activar música"); btn.firstElementChild.textContent = on ? "🎵" : "🔇"; };
+  const ui = on => { playing = on; btn.classList.add("started"); btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", String(on)); btn.setAttribute("aria-label", on ? "Silenciar música" : "Activar música"); btn.firstElementChild.textContent = on ? "🔊" : "🔇"; };
   const pause = () => { if (mode === "file") audio.pause(); else if (mode === "synth") { clearInterval(timer); ctx.suspend(); } };
   const resume = () => { if (mode === "file") audio.play(); else if (mode === "synth") startSynth(); };
 
-  btn.addEventListener("click", () => {
-    if (playing) { pause(); ui(false); return; }
+  // Arranque automático: se intenta al cargar; si el navegador lo bloquea, empieza con el primer toque/click
+  let userMuted = false, starting = false;
+  const synthStart = () => {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume().then(() => { if (ctx.state === "running") { startSynth(); ui(true); } starting = false; });
+  };
+  const tryStart = () => {
+    if (userMuted || playing || starting) return;
     if (mode) { resume(); ui(true); return; }
-    // Primer toque: el contexto se crea dentro del gesto del usuario
-    ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
-    ui(true);
+    starting = true;
     if (cfg.musicFile) {
-      audio = new Audio(`assets/audio/${encodeURI(cfg.musicFile)}`); audio.loop = true; audio.volume = cfg.musicVolume ?? .5;
-      audio.play().then(() => { mode = "file"; }).catch(startSynth);
-    } else startSynth();
+      const a = new Audio(`assets/audio/${encodeURI(cfg.musicFile)}`); a.loop = true; a.volume = cfg.musicVolume ?? .5;
+      a.play().then(() => { audio = a; mode = "file"; ui(true); starting = false; })
+        .catch(e => { if (e.name === "NotAllowedError") starting = false; else synthStart(); });
+    } else synthStart();
+  };
+  btn.addEventListener("click", () => {
+    if (playing) { userMuted = true; pause(); ui(false); }   // el parlante silencia
+    else { userMuted = false; tryStart(); }                   // y vuelve a activar
   });
+  const unlock = e => { if (btn.contains(e.target)) return; tryStart(); if (playing) off(); };
+  const evs = ["pointerup", "touchend", "click", "keydown"], off = () => evs.forEach(t => removeEventListener(t, unlock, true));
+  evs.forEach(t => addEventListener(t, unlock, true));
+  tryStart();
   document.addEventListener("visibilitychange", () => { if (!mode || !playing) return; document.hidden ? pause() : resume(); });
 })();
