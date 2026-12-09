@@ -10,7 +10,7 @@ window.EVENT_CONFIG = {
   venue: "Quincho Vallejos",
   musicFile: "musica.mp3", // opcional: assets/audio/musica.mp3. Si no existe, suena una melodía original generada en el navegador.
   musicVolume: 0.5,
-  venueArea: "El Challao, Mendoza",
+  venueArea: "El Challao, Las Heras, Mendoza",
   mapsUrl: "https://maps.app.goo.gl/p6sQCM96CLpmPBfh7",
   rsvpDeadline: "10 de enero de 2027",
   whatsapp: ["5492622606767", "5492615892555"],
